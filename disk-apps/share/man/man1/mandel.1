@@ -1,0 +1,24 @@
+NAME
+    mandel - draw the Mandelbrot set
+SYNOPSIS
+    mandel [SECONDS]
+DESCRIPTION
+    Opens a window and draws the Mandelbrot set: points that never fly
+    off are black, the others coloured by how fast they leave. The picture
+    is first coarse and then made finer. The program stays ready for keys
+    while it draws. Whole-number arithmetic is used while it is exact
+    enough; with a floating-point unit it can go on zooming further, and
+    the status line at the bottom says "fixed" or "FPU".
+    With SECONDS it ends by itself that long after the drawing is done.
+OPTIONS
+    arrows   move the view
+    + or z   zoom in;  - or x  zoom out
+    i        more steps (finer edges, slower)
+    f        with an FPU: draw with it at every zoom, or back
+    r        the starting view
+    q, Esc   leave
+EXAMPLES
+    mandel
+    mandel 4
+SEE ALSO
+    life(1), fcalc(1), demo(1)

@@ -1,0 +1,13 @@
+NAME
+    touch - make files, or set their times to now
+SYNOPSIS
+    touch FILE...
+DESCRIPTION
+    Sets each file's access and modification times to now, or makes it,
+    empty, when it is not there. Times are set on a pfs volume mounted
+    read-write; a new file may also be made in /tmp. The exit status is 1
+    when a file cannot be touched.
+EXAMPLES
+    touch /mnt/empty.txt
+SEE ALSO
+    stat(1), date(1)

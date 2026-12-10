@@ -1,0 +1,40 @@
+NAME
+    solitaire - Klondike patience: build the four suits up from the aces
+SYNOPSIS
+    solitaire [-v] [-3] [-t] [-s SEED]
+DESCRIPTION
+    Opens a window with a dealt game. Top left the stock and the waste;
+    top right the four foundations, each built from its ace to its king
+    in one suit; below, seven piles built down in alternate colours (a
+    red 6 on a black 7). Only a king goes on an empty pile. A card turned
+    face down is turned up when the cards over it leave. Win with all 52
+    cards on the foundations.
+    Below the table: New, Undo, and Draw 1 or Draw 3 (cards dealt from
+    the stock at a time); then the moves made and the seconds taken.
+    Undo takes back the last move, and the one before, and so on.
+    -3 draws three. -s SEED shuffles from that number: the same deal
+    every time. -v writes the deal and every move on standard output.
+    -t deals a game four kings from its end, to see the win.
+MOUSE
+    drag a card     move it, with the cards on it, to another pile
+    click           on the stock: deal (when empty: turn the waste over)
+    double click    send the card to a foundation
+    right button    send the card to a foundation
+KEYS
+    arrows          move the cursor (the cyan frame); Up and Down also
+                    walk the face-up cards of a pile
+    Space, Enter    pick up the cards from the cursor (violet frame),
+                    then put them down on the pile the cursor is on;
+                    on the stock: deal
+    f               send the top card to a foundation
+    d               deal from the stock
+    u, Backspace    undo
+    n, F2           a new game
+    1, 3            draw one, draw three
+    Esc             put back what was picked up; else leave
+    q               leave (so does Alt+Q)
+EXAMPLES
+    solitaire
+    solitaire -3
+SEE ALSO
+    mines(1), apps(7)

@@ -1,0 +1,14 @@
+NAME
+    chvt - switch the screen
+SYNOPSIS
+    chvt N
+DESCRIPTION
+    Shows screen N: 1 is the full-screen console, 7 is the window
+    manager. It does what Ctrl+Alt+Fn does, for when those keys do not
+    reach perdiaOS (a window of an emulator may keep them). A screen that
+    does not exist is reported: "chvt: 3: Invalid argument".
+EXAMPLES
+    chvt 7
+    chvt 1
+SEE ALSO
+    wm(1)

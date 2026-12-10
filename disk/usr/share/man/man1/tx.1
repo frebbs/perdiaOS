@@ -1,0 +1,15 @@
+NAME
+    tx - send files over the serial link
+SYNOPSIS
+    tx FILE...
+DESCRIPTION
+    Sends each file over the first serial port (COM1) by YMODEM, the
+    other end being "perdia-link get" on a host computer. It waits for the
+    receiver, sends each file with its name and size, and prints
+    "tx: N bytes from PATH". While it runs COM1 is taken from the console.
+    A block not acknowledged is sent again; after repeated failures, or if
+    the receiver cancels, it says why and returns 1.
+EXAMPLES
+    tx /etc/motd
+SEE ALSO
+    rx(1)

@@ -1,0 +1,3 @@
+# chord.tune: one chord, held: the FM chip sounds its three notes, the speaker the first (tests/sound_test.py).
+tempo=120 voice=organ
+a4+c#5+e5/2

@@ -1,0 +1,30 @@
+NAME
+    desk - the taskbar, the launcher menu and the desktop's icons
+SYNOPSIS
+    desk (started by the window server in the desktop session)
+DESCRIPTION
+    In the desktop session (chosen on the login screen) the window server
+    starts desk. It draws three things:
+
+    The taskbar, a rounded bar at the bottom of the screen: on the left
+    the launcher button, in the middle a button for each window (the
+    focused one lit, a minimised one dimmed), on the right the date and
+    the time (the zone of /etc/TZ). Click a window's button to bring it
+    to the front; click the front one to minimise it; click a minimised
+    one to show it again.
+
+    The launcher menu: click the launcher button or press Alt+Space.
+    Type to find an application by its name, then Enter or a click
+    starts it. Up and Down choose, Tab jumps to the foot, Esc or a click
+    outside closes the menu. At its foot:
+      Log off     end the session: the login screen comes back
+      Shut down   write the disks and stop the machine; when the console
+                  says "System halted." it may be switched off
+
+    The icons on the desktop, from /etc/desktop (desktop(5)): click one
+    to choose it, double-click it (or press Enter) to open it.
+FILES
+    /usr/share/apps/*.app, /apps/share/apps/*.app   the applications
+    /etc/desktop                                    the desktop's icons
+SEE ALSO
+    login(1), wm(1), launch(1), app(5), desktop(5), icons(5)

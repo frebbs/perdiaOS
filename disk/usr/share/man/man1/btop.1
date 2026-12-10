@@ -1,0 +1,19 @@
+NAME
+    btop - a live monitor of the processor, memory and processes
+SYNOPSIS
+    btop [SECONDS]
+DESCRIPTION
+    Opens a window with three boxes: cpu (a graph of how busy the processor
+    has been, a bar a second, with the time and the uptime), mem (memory
+    used and free, and the shared libraries) and proc (the processes, the
+    busiest first, with their state, terminal, CPU share and memory).
+    With SECONDS it ends by itself after that long.
+OPTIONS
+    Up, Down   select a process
+    k, Delete  send the selected process SIGTERM (it is asked to end)
+    q, Esc     leave (so does Alt+Q, the window's close)
+EXAMPLES
+    btop
+    btop 30
+SEE ALSO
+    ps(1), kill(1), memmap(1), fetch(1)

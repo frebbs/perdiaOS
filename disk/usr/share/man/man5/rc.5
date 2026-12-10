@@ -1,0 +1,35 @@
+NAME
+    rc - the commands that run when the system starts
+
+DESCRIPTION
+    /etc/rc is read once, by the first shell, before its first prompt.
+    Each line is run as if typed. Empty lines and lines that begin with
+    "#" are skipped. A missing file is not an error. A here-document
+    ("<<") is not allowed in it: nobody is there to type its lines.
+
+    The shell has three commands for scripts like this:
+        rc [FILE]                run the lines of FILE (default /etc/rc)
+        ifexists FILE COMMAND    run COMMAND only when FILE exists
+        ifmissing FILE COMMAND   run COMMAND only when FILE is not there
+    A line can depend on what is on the disk, for example:
+        ifexists /etc/chime play /etc/chime
+    There are no variables or tests: a line is a command.
+
+    As shipped, the file has one command,
+        ifmissing /apps/bin mount -q /dev/fd1 /apps pfs
+    which puts the applications disk in drive B: on /apps (apps(7)) and
+    says nothing when there is none; on a hard disk where install(1)
+    copied the applications to /apps already, it does nothing. The rest
+    is comments, so the system starts silent. To hear the start-up chime,
+    take the "#" off the line that begins "#play":
+        play /usr/share/sounds/startup.tune
+
+EXAMPLES
+    rc /etc/rc          run the start-up lines again by hand
+    netd &              a line to start the network at every boot
+
+FILES
+    /etc/rc
+
+SEE ALSO
+    sh(1), apps(7), sound.conf(5), net.conf(5)

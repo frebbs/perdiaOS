@@ -1,0 +1,15 @@
+NAME
+    sum - a checksum of files
+SYNOPSIS
+    sum [FILE...]
+DESCRIPTION
+    Prints, for each file (or its input), a 16-bit checksum of its bytes
+    and its size in blocks of 1 KB, rounded up: "42135   720 /dev/fd0". It
+    is the BSD checksum, the same as "sum -r" on a host, so two copies of
+    the same bytes give the same numbers. The exit status is 1 when a file
+    cannot be read.
+EXAMPLES
+    sum /etc/motd
+    sum /dev/fd0
+SEE ALSO
+    wc(1), blkstat(1)

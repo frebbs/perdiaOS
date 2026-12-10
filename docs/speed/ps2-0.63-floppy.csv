@@ -1,0 +1,23 @@
+workload,ms,max_ms,count,video_writes,video_reads,cpu_program_pct,cpu_wm_pct,cpu_idle_pct,detail
+start: true (first),13.657,,1,,,,,,"disk: 3 reads, 36 sectors, 148 cache hits"
+start: true (again),8.635,,1,,,,,,"disk: 0 reads, 0 sectors, 117 cache hits"
+start: wmconf -e,2396.468,,1,,,,,,"a program that reads /etc/wm.conf; disk: 3 reads, 46 sectors, 217 cache hits"
+read: wc /bin/wm (35 KB),3114.273,,1,,,,,,"the file read through, 512 bytes a read; disk: 5 reads, 90 sectors, 254 cache hits"
+wm: first terminal,230.108,230.108,1,53466,15086,,,,exec to the shell's prompt drawn
+typing: a key to the screen,7.187,21.23,11,320,48,,,,11 keys of 'echo hello'; keys lost 0
+Alt+Enter: a terminal,221.9,221.9,1,63406,11326,,,,exec to the shell's prompt drawn; the bind itself 212.8 ms
+Alt+Shift+Left: tiles swapped,205.828,205.828,1,51314,17170,,,,relayout and drawing
+Alt+R: the launcher,3955.551,3955.551,1,44330,17022,,,,exec to its list drawn
+Esc: the launcher closed,152.669,152.669,1,24308,22184,,,,"its window closed, what it covered drawn"
+"Alt+2, Alt+1: workspace slides",123.768,203.529,2,84338,12710,,,,"two binds, with their animations"
+  animation steps,8.68,14.441,8,7280,7280,,,,"one drawing of the outlines, or one push of a slide"
+Alt+Q: a terminal closed,159.025,159.025,1,46576,11400,,,,wm_close and the relayout
+cat 16 KB: flushes,3.027,3.027,1,980,4,,,,"cells 2059, rows scrolled 0, first output after 226.7 ms"
+idle: the window server alone,,,,,,,0.0,99.8,over 5 s; also wmstat 0.1%
+idle: snake,,,,,,0.0,0.1,99.8,over 5 s
+idle: mandel,,,,,,86.8,11.9,0.0,over 5 s; also sh 1.1%
+idle: btop,,,,,,0.3,1.7,97.6,over 5 s; also sh 0.1%
+idle: clock,,,,,,0.1,4.5,95.2,over 5 s
+idle: launch,,,,,,0.0,0.0,100.0,over 5 s
+idle: calc,,,,,,0.0,0.0,100.0,over 5 s
+calc opened (libui),200.01,200.01,1,37670,17286,,,,exec to the window drawn: three libraries loaded

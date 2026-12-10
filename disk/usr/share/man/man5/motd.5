@@ -1,0 +1,21 @@
+NAME
+    motd - the message shown when the system starts
+
+DESCRIPTION
+    /etc/motd (message of the day) is a plain text file. The first shell,
+    the one on the console, writes it to the screen once when the system
+    starts, before the first prompt. The shells in terminal windows of the
+    desktop do not show it. A missing file shows nothing.
+
+    The text is written as it is, so it may use tabs. To change
+    the message, change the file on the disk; to see it again, type
+    "cat /etc/motd".
+
+EXAMPLES
+    cat /etc/motd     show the message
+
+FILES
+    /etc/motd
+
+SEE ALSO
+    sh(1), rc(5)

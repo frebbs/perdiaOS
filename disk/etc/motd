@@ -1,0 +1,4 @@
+Welcome to perdiaOS.
+	ls		list the files in a directory (-l for details)
+	cat <file>	show a file
+	help		all the commands

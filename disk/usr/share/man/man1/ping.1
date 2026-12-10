@@ -1,0 +1,15 @@
+NAME
+    ping - test whether a host answers
+SYNOPSIS
+    ping [-c COUNT] HOST
+DESCRIPTION
+    Sends COUNT echo requests (4 if left out), one a second, to HOST (a
+    name or an address) and prints each answer with the time it took, in
+    steps of 10 ms, then how many were sent and received. An unanswered
+    request says "Request timeout". The exit status is 0 when at least one
+    answer came. The network must be up (netd).
+EXAMPLES
+    ping 10.0.2.2
+    ping -c 2 example.org
+SEE ALSO
+    netd(1), ifconfig(1), host(1)

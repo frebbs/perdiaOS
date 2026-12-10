@@ -1,0 +1,17 @@
+NAME
+    nc - talk to a TCP port by hand
+SYNOPSIS
+    nc HOST PORT
+    nc -l PORT
+DESCRIPTION
+    Connects to PORT on HOST (a name or an address), or with -l waits for
+    one connection on PORT of this machine. What the other end sends is
+    printed; each line you type is sent. It takes turns: it prints what
+    arrives until the other end has been quiet a moment, then waits for
+    your line. A line with only a dot, or the end of input (Ctrl+D), ends
+    your side; nc ends when the other end closes. The network must be up.
+EXAMPLES
+    nc 10.0.2.2 8080
+    nc -l 7000
+SEE ALSO
+    netd(1), wget(1), ping(1)

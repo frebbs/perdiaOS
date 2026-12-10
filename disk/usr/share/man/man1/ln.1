@@ -1,0 +1,18 @@
+NAME
+    ln - make links
+SYNOPSIS
+    ln TARGET NAME
+    ln -s TARGET NAME
+DESCRIPTION
+    Makes NAME a hard link to TARGET: one more name for the same file, on
+    the same volume ("Invalid cross-device link" otherwise), not for a
+    directory ("Operation not permitted"). With -s, NAME is a symbolic
+    link whose contents are TARGET, kept as given: a relative target is
+    looked up from the link's directory when the link is followed. Links
+    are made on a pfs volume mounted read-write. The exit status is 1 on
+    an error.
+EXAMPLES
+    ln /mnt/notes.txt /mnt/docs/notes.txt
+    ln -s docs/notes.txt /mnt/latest
+SEE ALSO
+    stat(1), rm(1)

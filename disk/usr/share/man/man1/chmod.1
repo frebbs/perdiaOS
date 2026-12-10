@@ -1,0 +1,16 @@
+NAME
+    chmod - change files' permissions
+SYNOPSIS
+    chmod MODE FILE...
+DESCRIPTION
+    Sets each file's permissions to MODE, an octal number of up to four
+    digits: 755 is rwxr-xr-x, 644 rw-r--r--, 4755 with the set-uid bit.
+    Symbolic modes (u+x) are not read. Files on a pfs volume mounted
+    read-write can be changed; elsewhere the answer is "Read-only file
+    system". perdiaOS has one user and checks no permissions yet: the mode
+    is kept, and ls -l and stat(1) show it. The exit status is 1 on an
+    error.
+EXAMPLES
+    chmod 600 /mnt/private.txt
+SEE ALSO
+    stat(1), ls in sh(1)

@@ -1,0 +1,23 @@
+NAME
+    fcalc - a calculator for real numbers, on the floating-point unit
+SYNOPSIS
+    fcalc [EXPRESSION]
+    fcalc -f FILE
+DESCRIPTION
+    Reads a line of arithmetic, prints its value and reads the next, until
+    Ctrl+D or a line "quit". With an expression on the command line it
+    works that out and ends; -f reads the lines of a file. It needs a
+    floating-point unit (it says so and ends if there is none).
+      numbers      12  0.5  .5  6.02e23  0x1F
+      operators    + - * / and ^ (power; 2^3^2 is 2^9); parentheses
+      functions    sqrt sin cos tan asin acos atan (radians) ln exp abs
+      names        pi, e, ans (the last value), and your own: x = 2 * pi
+      hex 255      shows a whole number in hexadecimal: 0xFF
+    Results have up to 12 digits. 1/0 gives inf; sqrt(-1) gives nan.
+    A line it cannot read gets "fcalc: syntax error".
+EXAMPLES
+    fcalc 2^0.5
+    fcalc
+    (1 + 2) * 3
+SEE ALSO
+    calc(1)

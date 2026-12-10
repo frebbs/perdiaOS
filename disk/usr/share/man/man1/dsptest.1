@@ -1,0 +1,17 @@
+NAME
+    dsptest - test the sound card's playing of samples
+SYNOPSIS
+    dsptest [kill]
+DESCRIPTION
+    Writes square waves to the sound card in awkward ways, to check that
+    it plays them without a gap or a lost sample: a tone of 500 Hz in two
+    pieces, a short tone of 1000 Hz and a closing at once, and a piece
+    that is reset before it is heard. Listen: you should hear one steady
+    tone and a short higher one. It prints "dsptest: done" at the end, or
+    the step that failed. With "kill" it ends itself with a signal while
+    playing, to check that a program ended that way falls silent at once.
+    Without a sound card it says "No such device" and returns 1.
+EXAMPLES
+    dsptest
+SEE ALSO
+    play(1), mixer(1), beep(1)

@@ -1,0 +1,28 @@
+NAME
+    net.conf - the network's addresses
+
+DESCRIPTION
+    /etc/net.conf is read by netd when it starts, and "netd -c FILE" reads
+    another file. One setting a line, "name = value"; "#" starts a comment.
+    A line that is not understood is reported with its number and skipped.
+    A missing file means "address = dhcp".
+
+    address = dhcp         ask a DHCP server for everything below
+    address = 192.168.1.50 a fixed address; then also give
+    netmask = 255.255.255.0   the size of the local network
+    gateway = 192.168.1.1     the router to other networks (leave it out
+                              when there is none: only the local network
+                              is reached)
+    dns     = 192.168.1.1     the name server host, ping and wget ask
+
+    The network is not started by itself: type "netd" (or put "netd &" in
+    /etc/rc). ifconfig shows the result.
+
+EXAMPLES
+    address = dhcp
+
+FILES
+    /etc/net.conf
+
+SEE ALSO
+    netd(1), ifconfig(1), ping(1), host(1), rc(5)

@@ -1,0 +1,19 @@
+NAME
+    fptest - test the floating-point unit and the maths library
+SYNOPSIS
+    fptest [divide | touch | clean]
+DESCRIPTION
+    Checks the floating-point unit (FPU): it prints numbers worked out
+    by the maths library (pi, roots, logarithms, sines, powers), makes two
+    programs count in the FPU at once to see that neither disturbs the
+    other, checks that a new program starts with a clean FPU, and that a
+    division by zero with the error unmasked ends a program with a signal.
+    It ends with "fptest: ok", or "fptest: FAILED". On a machine with no
+    FPU it says so and checks that using one ends a program.
+    "fptest divide" makes the division by zero in the program itself, and
+    "fptest touch" executes one FPU instruction; the shell then reports how
+    the program ended. "clean" is used by the test itself.
+EXAMPLES
+    fptest
+SEE ALSO
+    fcalc(1)

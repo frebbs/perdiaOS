@@ -1,0 +1,19 @@
+NAME
+    kill - send a signal to processes
+SYNOPSIS
+    kill [-SIGNAL] PID...
+DESCRIPTION
+    Sends a signal to each process number given (see ps). The signal is
+    TERM (ask the program to end) unless another is named: INT (as
+    Ctrl+C), QUIT (as Ctrl+\), KILL or 9 (end it at once, it cannot
+    refuse), STOP (stop it; it cannot refuse either), CONT (let a stopped
+    process go on), TSTP (as Ctrl+Z), HUP, USR1, USR2, CHLD, WINCH, or a
+    number. A name may be written -SIGTERM or -term. A process group (a
+    negative number) is not accepted. A failure is reported ("kill: 99:
+    No such process") and the exit status is then 1.
+EXAMPLES
+    kill 3
+    kill -9 3 4
+    kill -STOP 5; kill -CONT 5
+SEE ALSO
+    ps(1), btop(1), sh(1)

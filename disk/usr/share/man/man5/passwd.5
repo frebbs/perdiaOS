@@ -1,0 +1,29 @@
+NAME
+    passwd - the user, for the login screen
+
+DESCRIPTION
+    /etc/passwd has one line for each user, its five fields split by
+    colons:
+
+        perdia::perdiaOS user:/:tiling
+
+    name      the user's name, shown on the login screen
+    password  empty for none, else a hash ($f$ssss$hhhhhhhh) that
+              passwd(1) writes: never edit it by hand
+    comment   who the user is, shown under the name
+    home      the user's directory (not used yet)
+    session   the session offered first: tiling or desktop
+
+    Empty lines and lines that start with # are passed by. Only the
+    first user line counts (one user for now). Without the file, the
+    user is perdia, with no password, and the session is tiling.
+
+    The hash is FNV-1a over a salt (ssss) and the password, written in
+    hexadecimal (hhhhhhhh). It hides the password from a glance at the
+    file; it is not security.
+
+FILES
+    /etc/passwd
+
+SEE ALSO
+    login(1), passwd(1)

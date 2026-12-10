@@ -1,0 +1,13 @@
+# /etc/desktop: the icons on the desktop of the desktop session (desktop(5)).
+# A line an icon: its label, its icon (/usr/share/icons), the command, split by commas.
+# An icon whose program is not found is left out; a label already shown is
+# passed by, so the second "Editor" is taken when there is no notes.
+Terminal, terminal, sh
+Files, files, files
+Editor, document, notes
+Editor, document, edit
+Settings, settings, settings
+Paint, app, paint
+Mines, app, mines
+Solitaire, app, solitaire
+Stack, app, stack

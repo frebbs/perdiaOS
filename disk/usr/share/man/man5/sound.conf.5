@@ -1,0 +1,24 @@
+NAME
+    sound.conf - how the system sounds are played
+
+DESCRIPTION
+    /etc/sound.conf has one setting, read by beep and by the programs that
+    play the system sounds (beep, error, notify):
+
+        system  samples   play the recordings in /usr/share/sounds/system
+                          on the sound card; the speaker's tones are used
+                          when there is no card or no recording
+        system tones      always play the speaker's tones
+
+    Lines that begin with "#" are comments. As shipped the file says
+    the word "samples".
+
+EXAMPLES
+    system tones      a quiet machine, or one without a sound card
+
+FILES
+    /etc/sound.conf
+    /usr/share/sounds/system   beep.wav, error.wav and notify.wav
+
+SEE ALSO
+    beep(1), play(1), mixer(1), rc(5)

@@ -1,0 +1,13 @@
+NAME
+    rmdir - remove empty directories
+SYNOPSIS
+    rmdir DIRECTORY...
+DESCRIPTION
+    Removes each directory named. It must be empty ("Directory not
+    empty"), on a pfs volume mounted read-write, and not the root of a
+    mounted volume ("Device or resource busy"). A directory that cannot be
+    removed is reported, and the exit status is then 1.
+EXAMPLES
+    rmdir /mnt/old
+SEE ALSO
+    mkdir(1), rm(1)

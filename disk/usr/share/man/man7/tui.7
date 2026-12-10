@@ -1,0 +1,29 @@
+NAME
+    tui - the menus and dialogs of programs in a terminal
+
+DESCRIPTION
+    Programs that use the whole terminal, such as edit(1), share one look
+    and one set of keys (the text-UI library, libtui):
+    The menu bar (the top line)
+        F10 or Esc        open it on its first menu
+        Alt+letter        open the menu with that letter in its name;
+                          Esc, then the letter, does the same
+        Left Right        the next menu     Up Down  the next item
+        Enter or letter   choose the item   Esc      close
+    Dialogs (a box in the middle of the screen)
+        Left Right Tab    the next button   Enter    press it
+        a button's letter press it          Esc      cancel
+        In a field: type; Left Right Home End move; Backspace and Delete
+        rub out; Ctrl+U empties it; Enter keeps it, Esc does not.
+    Lists (the help)
+        Up Down, Page Up, Page Down, Home, End; Enter or Esc closes.
+
+    In a terminal window a click opens a menu and chooses an item or a
+    button, and the wheel scrolls. Such a program asks the window for
+    the mouse when it starts and gives it back when it ends; the shell
+    never gets clicks. The colours are the theme's (theme(5)): the
+    accent marks what is chosen. The console's keyboard sends no F5 to
+    F12 and no Alt to a program: use Esc and the letter there.
+
+SEE ALSO
+    edit(1), keys(7), theme(5)

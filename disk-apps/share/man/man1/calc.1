@@ -1,0 +1,21 @@
+NAME
+    calc - a pocket calculator with buttons
+SYNOPSIS
+    calc
+DESCRIPTION
+    Opens a window with a display and buttons for the digits, + - * / and
+    % (the remainder), the sign change, clear and =. It works with whole
+    numbers up to about 2 thousand million, either sign. Operations are
+    worked out left to right as typed, with no precedence: 2 + 3 * 4 gives
+    20. Division rounds towards zero. A result that does not fit says
+    "Overflow"; dividing by zero says "Cannot divide by zero".
+OPTIONS
+    digits, + - * / %   as the buttons
+    = or Enter         the result
+    Backspace          take the last digit off
+    c or Delete        clear
+    n                  change the sign
+    arrows, Tab        walk the buttons; Enter or Space presses one
+    q or Esc           leave
+SEE ALSO
+    fcalc(1)

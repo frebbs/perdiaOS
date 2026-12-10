@@ -1,0 +1,17 @@
+NAME
+    mixer - show or set the sound card's volumes
+SYNOPSIS
+    mixer
+    mixer master | pcm | fm PERCENT
+DESCRIPTION
+    With no argument, shows the sound card's type and its three volumes,
+    left and right, in percent. With a name and a number from 0 to 100,
+    sets that volume on both sides. master is everything the card plays,
+    pcm the recorded sound (play of a .wav file), fm the FM music. The card
+    has 32 steps, so the figure shown may differ a little from the one set.
+    Without a sound card it says "No such device" and returns 1.
+EXAMPLES
+    mixer
+    mixer master 60
+SEE ALSO
+    play(1), beep(1)

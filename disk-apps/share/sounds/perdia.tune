@@ -1,0 +1,18 @@
+# perdia.tune: a short original tune in three parts, to show what /bin/play reads (docs/SOUND.md).
+# Chords (notes joined by "+") sound on the FM chip; the PC speaker plays the first note of each.
+tempo=108 length=8
+
+# the call, on the piano
+voice=piano octave=4
+e g a/4 g e d/4 r
+e g a b a/4 g/4 r
+
+# the answer, held on the organ
+voice=organ
+c4+e4+g4/2 d4+f4+a4/2
+e4+g4+c5/2 g4+b4+d5/2
+
+# and home, on the flute
+voice=flute octave=5
+c/4 b4 a4 g4/4 e4 d4
+c4+e4+g4/1

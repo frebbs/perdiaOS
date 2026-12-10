@@ -1,0 +1,16 @@
+NAME
+    ps - list the processes
+SYNOPSIS
+    ps
+DESCRIPTION
+    Prints a line for each process: its number (PID), its parent's, its
+    state (STAT), its terminal (TTY) and its name. STAT is R (running or
+    ready), S (sleeping, waiting for a key, a tick or a child), T (stopped:
+    by Ctrl+Z or kill -STOP; fg, bg or kill -CONT let it go on) or Z
+    (ended, not yet collected by its parent). tty1 is the console; windows
+    are tty2 to tty8; "?" is a process with no terminal.
+EXAMPLES
+    ps
+    ps | grep sh
+SEE ALSO
+    kill(1), btop(1), memmap(1)

@@ -1,0 +1,19 @@
+NAME
+    wmconf - check a window manager configuration
+SYNOPSIS
+    wmconf [-e] [FILE]
+DESCRIPTION
+    Reads FILE (/etc/wm.conf if left out) as the window manager would and
+    prints each setting and key binding in one plain form, then each
+    mistake with the file name and line ("/etc/wm.conf:12: unknown key:
+    NOPE"), and last a count: "8 settings, 29 binds, 0 errors". Use it to
+    check a file before giving it to wm. The exit status is 0 when there
+    are no mistakes, 1 when there are, 2 when the file cannot be read.
+    -e prints only the mistakes and warnings, and the count.
+EXAMPLES
+    wmconf
+    wmconf -e /tmp/wm.conf
+FILES
+    /etc/wm.conf
+SEE ALSO
+    wm(1), settings(1)

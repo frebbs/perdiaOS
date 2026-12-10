@@ -1,0 +1,16 @@
+NAME
+    blkstat - show how much the disks were read
+SYNOPSIS
+    blkstat
+DESCRIPTION
+    Prints the counts of the block cache, three lines:
+      cache:   buffers in all, in use, and waiting to be written (dirty)
+      lookups: blocks found in memory (hits) and not found (misses)
+      disk:    reads, sectors read and writes made since the machine started
+    Run it before and after a command to see what the command cost the
+    disks. The exit status is 1 when the counts cannot be read.
+EXAMPLES
+    blkstat
+    blkstat; sum /dev/fd0; blkstat
+SEE ALSO
+    sum(1), memmap(1)

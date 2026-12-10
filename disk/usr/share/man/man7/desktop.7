@@ -1,0 +1,35 @@
+NAME
+    desktop - the windows, the bar and the launcher
+
+DESCRIPTION
+    The desktop is the window manager, wm. Type "wm" or press Ctrl+Alt+F7
+    to show it; Ctrl+Alt+F1 returns to the console. Windows are tiled:
+    each new window splits the focused one, so they fill the screen. A
+    window can also float over the tiles. There are nine workspaces, each
+    with its own windows.
+
+    Alt+Enter opens a terminal window with a shell in it. Programs with
+    pictures open windows of their own. Alt+R opens the launcher: type a
+    few letters to narrow the list, Up and Down to choose, Enter to run,
+    Esc to close. Closing a terminal window: type exit, or press Alt+Q.
+
+    The bar across the top shows, from the left:
+        the workspaces 1 to 9    the one shown is highlighted; click one
+                                 with the mouse, or turn the wheel over it
+        the title                the focused window, e.g. "tty2 - sh": the
+                                 terminal and the program running in it
+        the modules              cpu use, memory in use, the date and the
+                                 time (set in wm.conf: also network, volume)
+        a yellow mark            shown when /etc/wm.conf has mistakes;
+                                 Alt+E lists them
+
+    The mouse: click a window to focus it. A floating window moves when its
+    title bar is dragged, resizes at its lower right corner, and closes
+    with the mark in its title bar. With Alt held, the left button drags
+    and the right button resizes a floating window from anywhere on it.
+
+    Colours, gaps, the wallpaper, the bar and the keys are all settings:
+    see wm.conf(5) and theme(5).
+
+SEE ALSO
+    keys(7), wm.conf(5), theme(5), app(5), intro(7)

@@ -1,0 +1,27 @@
+NAME
+    mkfs - make an empty pfs file system on a partition
+SYNOPSIS
+    mkfs [-y] [-L LABEL] DEVICE
+DESCRIPTION
+    Makes an empty perdia file system (pfs) on DEVICE, a partition of the
+    hard disk such as /dev/hda1: the root directory and /lost+found, an
+    inode for every 8 KB of the partition, 1 KB blocks, room before the
+    data for the loader that starts the machine from the disk, and a copy
+    of the superblock in the partition's last block.
+
+    Whatever the partition held is lost, so mkfs asks first; -y does not
+    ask. When its input is not a terminal it does not ask and writes
+    nothing, unless -y is given. A mounted volume is not written.
+
+    The new volume is mounted with "mount DEVICE DIR pfs".
+OPTIONS
+    -y         do not ask
+    -L LABEL   the volume's name, at most 16 characters (perdiaOS)
+EXIT STATUS
+    0 done; 1 not done, and the reason is said.
+EXAMPLES
+    mkfs /dev/hda1                 asks, then makes it
+    mkfs -y /dev/hda1
+    mount /dev/hda1 /mnt pfs       use it
+SEE ALSO
+    fdisk(1), fsck(1), install(1), mount in sh(1)

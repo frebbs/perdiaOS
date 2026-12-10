@@ -1,0 +1,43 @@
+NAME
+    intro - perdiaOS in a page, and where to start
+
+DESCRIPTION
+    perdiaOS is a small operating system for a PC of the 286 era with a VGA
+    screen. It runs in 286 protected mode: every program has a memory
+    segment of its own, and the system keeps programs apart. It has a
+    shell on the console, a desktop of tiled windows, a launcher, sound,
+    a network stack, and a floppy disk to hold it all.
+
+    Where to start
+        help             the shell's commands
+        ls /bin          the programs
+        man NAME         explain a program or a file
+        man -k WORD      find pages by a word: man -k sound
+        wm               show the desktop (Ctrl+Alt+F7); Alt+R opens the
+                         launcher, which runs the applications
+        Ctrl+Alt+F1      back to the console
+
+    The disk
+        /bin             the programs
+        /etc             settings (wm.conf, rc, net.conf ...): man 5 NAME
+        /usr/share/man   these pages
+        /usr/share/apps  the launcher's list of applications
+        /apps            the applications disk, when drive B: has one:
+                         games, demos and extras (man apps)
+        /dev             devices, as files
+        /tmp             files kept in memory: gone when you restart
+    Installing on the hard disk
+        install          copies the system (and the applications disk in
+                         B:) onto the hard disk, which it erases: then the
+                         machine starts from the disk (man install)
+    There is no editor yet. Today a setting is changed by editing its file
+    on another computer: the floppy is an ordinary FAT12 disk. Files made
+    in /tmp can be changed, but are lost when the system restarts.
+
+    The manual has three sections. Section 1 holds programs and shell
+    commands, section 5 the files you can edit, section 7 overviews like
+    this page. "man sh" explains the shell's syntax, "man desktop" the
+    windows, "man keys" the keys.
+
+SEE ALSO
+    man(1), sh(1), install(1), apps(7), desktop(7), keys(7), wm.conf(5)

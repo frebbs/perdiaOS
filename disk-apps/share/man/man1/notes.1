@@ -1,0 +1,40 @@
+NAME
+    notes - a text editor in a window
+SYNOPSIS
+    notes [-v] [FILE]
+DESCRIPTION
+    Opens FILE (or a new text) in a window: buttons at the top, the text
+    with its line numbers, the file's name and the caret's place at the
+    foot. Assembly, C, shell scripts and configuration files are shown in
+    colours, as edit(1) shows them. Files of up to about 34 KB are opened;
+    a larger one is refused. The window can be any size; buttons that do
+    not fit a narrow one are left out, and their keys still work.
+    A question (a file's name, whether to save, the text to find) is asked
+    in a bar under the text; Enter answers, Esc goes back.
+    -v writes each change on standard output.
+MOUSE
+    click           put the caret there
+    drag            select text
+    scroll bar      click above or below the thumb for a page; drag it
+    wheel           move the caret up or down a line
+KEYS
+    arrows, Home, End, Page Up, Page Down    move (Ctrl+Home, Ctrl+End:
+                    the start and end of the text); with Shift, select
+    Ctrl+A          select all
+    Ctrl+C, X, V    copy, cut, paste (notes keeps its own clipboard)
+    Ctrl+Z, Ctrl+Y  undo, redo
+    Ctrl+F, F3      find, find the next place
+    Ctrl+H          replace (Replace: this place; All: every place)
+    Ctrl+S          save (Ctrl+Shift+S: save under another name)
+    Ctrl+O, Ctrl+N  open a file, start a new text
+    Ctrl+L          show or hide the line numbers
+    Ctrl+Q          quit (asks whether to save the changes)
+    Esc             drop the selection
+    Typing replaces the selection; Enter keeps the line's indentation.
+FILES
+    FILE.save       the changes, when the window is closed (Alt+Q)
+                    before they were saved
+EXAMPLES
+    notes /tmp/list.txt
+SEE ALSO
+    edit(1), apps(7)

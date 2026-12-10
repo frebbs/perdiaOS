@@ -1,0 +1,14 @@
+NAME
+    mkdir - make directories
+SYNOPSIS
+    mkdir DIRECTORY...
+DESCRIPTION
+    Makes each directory named, rwxr-xr-x, on a pfs volume mounted
+    read-write. The directory it goes in must exist (there is no -p); the
+    boot floppy is read-only and /tmp holds no directories. A directory that
+    cannot be made is reported ("File exists"), and the exit status is
+    then 1.
+EXAMPLES
+    mkdir /mnt/docs
+SEE ALSO
+    rmdir(1), ls in sh(1)

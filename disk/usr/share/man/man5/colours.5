@@ -1,0 +1,27 @@
+NAME
+    colours - a chart of the terminal's sixteen colours
+
+DESCRIPTION
+    /etc/colours is a text file that shows the colours a program can use
+    on the terminal. Show it with "cat /etc/colours". It is not read by
+    any program; it is there to look at, and to copy from.
+
+    The terminal understands the ANSI colour codes. A program writes the
+    escape character, "[", the codes separated by ";", and "m":
+        ESC [ 3x m     the text colour x, from 0 to 7
+        ESC [ 4x m     the background colour x, from 0 to 7
+        ESC [ 1 m      bright text (or ESC [ 9x m for the bright colours)
+        ESC [ 10x m    a bright background, x from 0 to 7
+        ESC [ 0 m      back to the normal colours
+    The colours are numbered as ANSI numbers them: 0 black, 1 red, 2 green,
+    3 yellow, 4 blue, 5 magenta, 6 cyan, 7 white. What shade each has
+    depends on the theme.
+
+EXAMPLES
+    cat /etc/colours      the chart: each pair of codes on its colour
+
+FILES
+    /etc/colours
+
+SEE ALSO
+    theme(5), sh(1)

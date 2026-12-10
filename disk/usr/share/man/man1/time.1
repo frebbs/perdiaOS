@@ -1,0 +1,26 @@
+NAME
+    time - run a command and say how long it took
+
+SYNOPSIS
+    time COMMAND [ARGUMENT ...]
+
+DESCRIPTION
+    Runs COMMAND and, when it has ended, prints one line:
+        real 12.345 ms
+    The time is counted from just before the command is started to its end,
+    in milliseconds with three decimals. It includes everything a start
+    costs: finding the program on the disk, loading it and its libraries,
+    its work. A COMMAND without a "/" is looked for in /bin, then in
+    /apps/bin. Only programs can be timed, not the shell's own commands
+    such as ls.
+
+    time ends with the command's own exit status: 128 plus the signal
+    number when a signal ended it, and 127 when it could not be run.
+    With no COMMAND it prints a usage line.
+
+EXAMPLES
+    time hello
+    time /bin/ping 10.0.2.2
+
+SEE ALSO
+    sh(1), ps(1)

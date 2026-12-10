@@ -1,0 +1,16 @@
+NAME
+    ifconfig - show the network interface
+SYNOPSIS
+    ifconfig
+DESCRIPTION
+    Shows the interface's flags, its address, netmask, gateway and name
+    server, its hardware address, and the packets and errors counted on
+    receiving and sending. It only shows: the address comes from DHCP or
+    from /etc/net.conf when netd starts. Without the stack it says
+    "ifconfig: /dev/net: Network is down" and returns 1.
+EXAMPLES
+    ifconfig
+FILES
+    /etc/net.conf
+SEE ALSO
+    netd(1), ping(1)

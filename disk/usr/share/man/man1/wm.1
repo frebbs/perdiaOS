@@ -1,0 +1,39 @@
+NAME
+    wm - the window manager
+SYNOPSIS
+    wm [-s SESSION] [FILE]
+DESCRIPTION
+    The graphical screen: it draws the terminal windows and the windows
+    of applications, tiling them side by side, with gaps, borders, rounded
+    corners, a bar, nine workspaces and animations. It starts by itself
+    the first time screen 7 is asked for (Alt+F7, "chvt 7" or "wm").
+    The login screen starts it with -s SESSION (tiling or desktop); the
+    console's "wm" starts it with no login screen (tiling).
+    It reads /etc/wm.conf, or FILE in its place, which also sets the
+    keys. With the default keys (Alt is the main key):
+      Alt+Return   a terminal         Alt+R   the launcher
+      Alt+Q        close the window   Alt+F   full screen
+      Alt+V        float or tile      Alt+C   centre a floating window
+      Alt+arrows   move the focus     Alt+Shift+arrows  swap windows
+      Alt+1..9     show a workspace   Alt+Shift+1..9    send the window there
+      Alt+Ctrl+arrows       move a floating window
+      Alt+Ctrl+Shift+arrows resize it
+      Alt+E        show the mistakes found in the configuration
+      Alt+N        give the focus to the next window
+      Alt+Shift+E  log off: the login screen comes back
+    Alt+left button drags a window; Alt+right button resizes it.
+    A program in a terminal window may ask for the mouse (edit does):
+    its clicks and the wheel then go to it, and stop when it ends.
+DESKTOP SESSION
+    Every window floats, with no bar; /bin/desk is the taskbar (or a
+    terminal opens). The three dots of a title bar minimise, maximise
+    and close the window; drag the title bar to move it, an edge or a
+    corner to resize it, double-click the title bar to maximise it.
+      Alt+Tab      the next window (a minimised one comes back)
+      Alt+Space    the launcher menu
+FILES
+    /etc/wm.conf   the settings and keys
+    /usr/share/apps   the applications the launcher lists (and
+                      /apps/share/apps, the applications disk's)
+SEE ALSO
+    login(1), wmconf(1), settings(1), launch(1), chvt(1)

@@ -1,0 +1,17 @@
+NAME
+    memtest - test how a program's memory grows
+SYNOPSIS
+    memtest [fill]
+DESCRIPTION
+    With no argument, grows its own memory by steps (4 KB, then 16 KB),
+    checks that the new bytes read zero and the old ones are kept, even
+    when the program has to move, and prints "memtest: brk ok" or
+    "memtest: FAILED at step n".
+    "memtest fill" fills the memory with copies of itself until no more can
+    be made, shows the error, ends the copies and prints "memtest: ok".
+    Run it on an idle machine.
+EXAMPLES
+    memtest
+    memtest fill
+SEE ALSO
+    memmap(1), ps(1)

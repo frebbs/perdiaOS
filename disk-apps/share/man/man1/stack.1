@@ -1,0 +1,38 @@
+NAME
+    stack - falling blocks: fit the pieces into rows
+SYNOPSIS
+    stack [-v] [-t] [-s SEED]
+DESCRIPTION
+    Opens a window with a well 10 cells wide and 20 high. Pieces of four
+    cells fall into it, one at a time; turn and move each one so that it
+    lands well. A row filled across disappears, and what is above it
+    drops a row. Clearing several rows at once scores more: 100, 300, 500
+    and 800 points times the level. Every ten rows raise the level and
+    the pieces fall faster. The game is over when a new piece has no room.
+    At the side: the next piece, the piece held, the score, the level and
+    the rows cleared. An outline in the well shows where the piece would
+    land. The cells grow and shrink with the window.
+    -s SEED chooses the order of the pieces from that number: the same
+    game every time. -t stops the clock: a piece falls only when you
+    drop it. -v writes each move on standard output.
+KEYS
+    Left, Right     move the piece
+    Down            fall a row (a point a row)
+    Up, x           turn it clockwise
+    z               turn it anticlockwise
+    Space           drop it at once (two points a row)
+    c               hold it: take the held piece in its place (once for
+                    each piece)
+    p               pause (the well is hidden meanwhile); p again goes on
+    n, F2           a new game
+    q, Esc          leave (so does Alt+Q)
+MOUSE
+    left button     turn the piece
+    right button    drop it
+    middle button   hold it
+    a click on a finished game starts a new one
+EXAMPLES
+    stack
+    stack -s 7
+SEE ALSO
+    mines(1), snake(1), apps(7)

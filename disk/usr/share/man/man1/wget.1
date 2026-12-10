@@ -1,0 +1,17 @@
+NAME
+    wget - fetch a file from a web server
+SYNOPSIS
+    wget [-O FILE] [http://]HOST[:PORT][/PATH]
+DESCRIPTION
+    Fetches a page by HTTP and saves it in /tmp under the last part of
+    its path ("index.html" for the page "/"), saying "wget: saved N bytes
+    to /tmp/NAME". The port is 80 unless given. -O saves under another
+    name, or writes to the screen if FILE is "-". The page must fit in /tmp
+    (a file system in memory). Any answer but 200 OK is reported and
+    nothing is saved. There is no HTTPS and no following of redirects. The
+    network must be up (netd).
+EXAMPLES
+    wget http://10.0.2.2:8080/notes.txt
+    wget -O - 10.0.2.2:8080/notes.txt
+SEE ALSO
+    netd(1), nc(1), host(1)

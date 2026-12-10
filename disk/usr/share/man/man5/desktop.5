@@ -1,0 +1,34 @@
+NAME
+    desktop - the icons on the desktop
+
+DESCRIPTION
+    /etc/desktop lists the icons desk(1) shows at the left of the
+    desktop, top to bottom, one line each: the label, the icon's name and
+    the command, split by commas:
+
+        Terminal, terminal, sh
+        Solitaire, app, solitaire
+
+    label     the text under the icon (9 letters are shown)
+    icon      a picture of /usr/share/icons: NAME.icn (icons(5))
+    command   what a double click starts, in a window of its own; when it
+              is an application's command (app(5)), its window opens as
+              the application's would (floating, at its size)
+
+    An icon whose program is in neither /bin nor /apps/bin is left out:
+    the games show only when the applications disk is in drive B:. A
+    label already shown is passed by, so a second line with the same
+    label is used when the first one's program is missing:
+
+        Editor, document, notes
+        Editor, document, edit
+
+    Empty lines and lines that start with # are passed by. At most 12
+    icons; the file is read when the session starts (log off and in
+    again to see a change).
+
+FILES
+    /etc/desktop
+
+SEE ALSO
+    desk(1), app(5), icons(5)

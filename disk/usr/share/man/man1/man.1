@@ -1,0 +1,43 @@
+NAME
+    man - show a manual page, or search the pages' descriptions
+
+SYNOPSIS
+    man NAME
+    man SECTION NAME
+    man -k WORD
+
+DESCRIPTION
+    Shows the manual page called NAME. The pages are in three sections:
+        1  programs and shell commands
+        5  files that you can edit, such as /etc/wm.conf
+        7  overviews: perdiaOS itself, the desktop, the keys
+    Without a SECTION, man looks in 1, then 5, then 7. Give the section
+    when a name is both: "man 5 rc" is the file /etc/rc.
+
+    On a terminal a page is shown a screen at a time. At the line
+    "-- more" at the bottom:
+        Space  the next screen
+        Enter  the next line
+        q      stop
+    When the output goes to a file or a pipe (man sh | cat) the whole page
+    is written at once.
+
+    A command built into the shell (ls, cd, echo ...) has no page of its
+    own: man says so and points to sh(1). If there is no such page at all,
+    man says so and ends with status 1.
+
+OPTIONS
+    -k WORD  list the pages whose NAME line has WORD in it, upper or lower
+             case, as "name(section) - what it does".
+
+EXAMPLES
+    man intro       where to start
+    man 5 wm.conf   the window manager's settings
+    man -k sound    every page that mentions sound
+
+FILES
+    /usr/share/man/man1, man5, man7   the pages, one file each: NAME.1
+    /apps/share/man/...               the applications disk's pages
+
+SEE ALSO
+    intro(7), sh(1)

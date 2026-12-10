@@ -1,0 +1,22 @@
+NAME
+    launch - the application launcher
+SYNOPSIS
+    launch [DIRECTORY]
+DESCRIPTION
+    Lists the installed applications by name, each with a short comment
+    and a coloured dot for its kind, and starts the one you choose. Alt+R
+    opens it as a small window in the middle of the screen. Type to filter
+    the list (letters in the name, comment or kind, in any case).
+    It reads the applications' descriptions, files ending in .app, from
+    /usr/share/apps and, when the applications disk is in (apps(7)), from
+    /apps/share/apps, or from DIRECTORY alone when one is given.
+OPTIONS
+    Up, Down      move the choice
+    Enter        start the chosen application
+    click        start the application clicked on
+    Backspace    delete a letter; Ctrl+U deletes all
+    Esc          leave
+FILES
+    /usr/share/apps/*.app, /apps/share/apps/*.app
+SEE ALSO
+    wm(1), files(1), apps(7)

@@ -1,0 +1,31 @@
+NAME
+    fsck - check a pfs file system, and repair it
+SYNOPSIS
+    fsck [-y] [-b] DEVICE
+DESCRIPTION
+    Checks the pfs volume on DEVICE (/dev/hda1, or a floppy's /dev/fd1):
+    the superblock and its copy, every file's blocks (none outside the
+    data area, past the file's end or held by two files), the directory
+    tree from the root, files that no directory names, link counts, and
+    the maps of free blocks and inodes. Each problem is one line.
+
+    Without -y nothing is written. With -y each problem that can be fixed
+    is: a block held twice is copied for the second file, a file in no
+    directory goes to /lost+found as #NUMBER, counts and maps are made
+    right, and the volume is marked clean.
+
+    A volume not cleanly unmounted (the machine was switched off) is
+    mounted read-only at the next start, with a message: run "fsck -y"
+    on it, then reboot. A volume mounted read-write is not repaired:
+    unmount it first. If / itself was repaired, restart at once.
+OPTIONS
+    -y   repair       -b   read the superblock's copy (block 1 is bad)
+EXIT STATUS
+    0 clean; 1 problems found and all fixed; 4 problems left;
+    8 the volume could not be checked.
+EXAMPLES
+    fsck /dev/hda1        check only
+    fsck -y /dev/hda1     check and repair
+    umount /mnt; fsck -y /dev/fd1
+SEE ALSO
+    mkfs(1), install(1), sync(1), mount in sh(1)

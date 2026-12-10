@@ -1,0 +1,21 @@
+NAME
+    cmos - show or repair the machine's saved configuration
+SYNOPSIS
+    cmos [fix]
+DESCRIPTION
+    The PC keeps its configuration (drives, memory, equipment) in a small
+    battery-backed memory beside the clock, and its BIOS checks it at every
+    start. "cmos" shows the bytes the BIOS checks: the diagnostic status
+    (a run-down battery, a wrong checksum, a configuration or memory size
+    that does not match), the floppy and hard disk types, the equipment,
+    the memory sizes and the checksum, and says whether the checksum is
+    right for this machine.
+    "cmos fix" writes a configuration that is valid for this machine. The
+    time is not touched: set it with date.
+EXAMPLES
+    cmos
+    cmos fix
+FILES
+    /dev/nvram   the configuration memory
+SEE ALSO
+    date(1), memmap(1)

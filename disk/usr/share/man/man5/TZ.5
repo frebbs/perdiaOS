@@ -1,0 +1,32 @@
+NAME
+    TZ - the time zone
+
+DESCRIPTION
+    /etc/TZ is a file of one line that says how far the local time is from
+    UTC, the time the clock keeps, and when summer time starts and ends.
+    date, the clock, the bar and "ls -l" show local time. Without the file,
+    or when the line is wrong, the time is UTC. The system has no editor
+    yet: the file is put on the floppy from another computer (it is an
+    ordinary FAT12 disk), in the folder ETC.
+
+    The line is the one the UNIX TZ variable has, written without spaces:
+        NAMEOFFSET[SUMMERNAME[OFFSET][,START,END]]
+    NAME is three letters or more. OFFSET is the hours WEST of Greenwich:
+    positive in America, negative in Europe and Asia ("5:30" is allowed).
+    START and END are Mm.w.d/time: month m (1-12), week w (1-5, 5 is the
+    last), weekday d (0 is Sunday) and the hour (2 if left out), in the
+    local time then in force. Without START and END, the United States's
+    rules are used: the second Sunday of March to the first of November.
+
+EXAMPLES
+    UTC0                         no offset, no summer time
+    EST5EDT                      US Eastern time
+    IST-5:30                     India
+    CET-1CEST,M3.5.0,M10.5.0/3   Central Europe: the last Sunday of March
+                                 to the last Sunday of October
+
+FILES
+    /etc/TZ   (not on the disk as shipped)
+
+SEE ALSO
+    date(1), clock(1), desktop(7)

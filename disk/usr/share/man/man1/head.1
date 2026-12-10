@@ -1,0 +1,14 @@
+NAME
+    head - show the first lines of a file
+SYNOPSIS
+    head [-n LINES] [FILE]
+DESCRIPTION
+    Prints the first LINES lines of FILE (10 if -n is left out). With no
+    FILE it reads its input; at the end of a pipe it stops the program
+    writing into it as soon as it has enough. The exit status is 1 when the
+    arguments are wrong or the file cannot be read.
+EXAMPLES
+    head -n 3 /etc/motd
+    ps | head -n 5
+SEE ALSO
+    tail(1), wc(1), grep(1)

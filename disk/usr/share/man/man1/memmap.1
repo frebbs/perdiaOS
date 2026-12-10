@@ -1,0 +1,15 @@
+NAME
+    memmap - show who holds each block of memory
+SYNOPSIS
+    memmap
+DESCRIPTION
+    Prints one line for each block of memory, in hexadecimal addresses:
+    where it starts and ends, its size in KB and its owner: a process
+    (by number and name), the shared libraries, /tmp, the disk cache,
+    or a fixed part of the machine (interrupt vectors, the kernel, the
+    video memory, the ROMs). On a 2 MB machine the last line is the free
+    memory above 1 MB.
+EXAMPLES
+    memmap
+SEE ALSO
+    ps(1), btop(1), fetch(1), blkstat(1)

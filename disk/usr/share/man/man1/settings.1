@@ -1,0 +1,25 @@
+NAME
+    settings - about this machine, and the window manager's look
+SYNOPSIS
+    settings
+DESCRIPTION
+    Opens a window. The upper part describes the machine: the system and
+    its version, the processor, the memory used (with a meter), the time
+    since it started and the number of processes, read again every second
+    while "Live figures" is on. The lower part sets the look of the window
+    manager: gaps between windows, rounded corners, animations (switches)
+    and the colour of the focused window's border (a list).
+    It starts from what /tmp/wm.conf says if an earlier Apply wrote it,
+    else /etc/wm.conf. Apply writes a copy as /tmp/wm.conf, keeping your
+    keys and rules, and the windows change at once. /tmp is in memory, so
+    the choice lasts until the machine is switched off.
+OPTIONS
+    Tab, arrows   move between the controls
+    Space, Enter  switch a toggle, press Apply
+    Up, Down      choose a colour
+    q, Esc        leave
+FILES
+    /etc/wm.conf
+    /tmp/wm.conf
+SEE ALSO
+    wm(1), wmconf(1), fetch(1)

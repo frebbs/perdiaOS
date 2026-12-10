@@ -1,0 +1,42 @@
+NAME
+    edit - edit a text file in the terminal
+
+SYNOPSIS
+    edit [FILE]
+
+DESCRIPTION
+    Edits FILE (a new one when it is not there) on the whole terminal: the
+    console, a terminal window or a serial terminal. The menu bar is at the
+    top, the text with its line numbers and a scroll bar in the middle,
+    and the status line at the bottom: the file, [modified], the line and
+    the column. Its keys are nano's:
+        Ctrl+O  save, asking the name    Ctrl+S  save, not asking
+        Ctrl+X  quit (asks whether to save changes first)
+        Ctrl+W  find                     F3      find again
+        Ctrl+\  replace, asking at each place (Yes, No, All, Cancel)
+        Ctrl+_  go to a line (Ctrl+Shift+-)
+        Ctrl+K  cut the line (again: add the next line to what is cut)
+        Ctrl+U  paste what was cut       Ctrl+G or F1  the list of keys
+        Ctrl+Z  undo                     Ctrl+Y  redo
+        Ctrl+A  start of the line        Ctrl+E  end of the line
+    The arrows, Home, End, Page Up and Page Down move; Enter keeps the
+    indent of the line. F10 or Esc opens the menus, Alt and a menu's
+    letter (or Esc, then the letter) opens that menu. In a terminal
+    window the mouse works too: a click opens a menu or chooses an item,
+    a click in the text moves the cursor there, a click on the scroll
+    bar jumps to that part of the file, and the wheel moves up and down.
+    Searches ignore upper and lower case.
+
+    Colours follow the file's name: .asm .inc (assembly), .c .h (C), .sh,
+    rc and files starting "#!" (shell), .conf .cfg .ini (settings).
+
+    edit holds files of up to about 24 KB; it says so for a larger one.
+    The system floppy cannot be written: save on the hard disk or in /tmp.
+    If the terminal goes away, changes not saved go to FILE.save.
+
+EXAMPLES
+    edit /tmp/notes.txt   write a note (it lasts until a restart)
+    edit /etc/wm.conf     on the hard disk: the desktop's settings
+
+SEE ALSO
+    tui(7), keys(7), wm.conf(5)

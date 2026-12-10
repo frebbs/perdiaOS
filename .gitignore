@@ -1,0 +1,9 @@
+build/
+build-*/
+*.img
+NOTES.local.md
+.idea/
+.cache/
+__pycache__/
+cmake-build-*/
+.claude/worktrees/

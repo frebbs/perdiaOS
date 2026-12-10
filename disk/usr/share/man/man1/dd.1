@@ -1,0 +1,22 @@
+NAME
+    dd - copy blocks between files and disks
+SYNOPSIS
+    dd [if=FILE] [of=FILE] [bs=N] [count=N] [skip=N] [seek=N]
+DESCRIPTION
+    Copies blocks of N bytes (512 when bs is not given, at most 4096) from
+    the input to the output. Without if= it reads its input, without of=
+    it writes its output. It is the way to read or write a disk's sectors
+    by hand. skip= starts that many blocks into the input, seek= that many
+    blocks into the output; count= stops after that many blocks.
+    The output is never cut short, so a disk keeps its other sectors; a
+    file named by of= that does not exist is made (in /tmp).
+    At the end it says what it moved: "3+0 records in", "3+0 records out"
+    (whole blocks + partial ones). Be careful with of= on a disk: what was
+    in those sectors is gone.
+EXAMPLES
+    dd if=/dev/hda count=1 | sum      the checksum of the disk's first sector
+    dd if=/dev/fd0 of=/tmp/boot count=1
+FILES
+    /dev/hda, /dev/hda1../dev/hda4, /dev/fd0, /dev/fd1
+SEE ALSO
+    blockdev(1), sum(1)

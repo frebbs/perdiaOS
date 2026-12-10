@@ -1,0 +1,22 @@
+NAME
+    life - Conway's Game of Life
+SYNOPSIS
+    life [GENERATIONS]
+DESCRIPTION
+    Opens a window with a grid of cells that live or die by Conway's
+    rules: a live cell with two or three live neighbours lives on, a dead
+    cell with exactly three comes alive, all others die. The edges wrap
+    round. It starts with a glider gun, a pulsar and an R-pentomino, and
+    shows the generation number at the top. Four generations a second.
+    With GENERATIONS it ends by itself after that many.
+OPTIONS
+    space   pause and go on
+    n       one generation, while paused
+    r       a random soup
+    c       an empty grid with the patterns again
+    q, Esc  leave (so does Alt+Q)
+EXAMPLES
+    life
+    life 200
+SEE ALSO
+    mandel(1), snake(1), demo(1)

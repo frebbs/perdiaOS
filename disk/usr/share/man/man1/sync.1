@@ -1,0 +1,14 @@
+NAME
+    sync - write everything changed to the disks now
+SYNOPSIS
+    sync
+DESCRIPTION
+    The kernel keeps what is written to a pfs volume in memory and writes
+    it back a few seconds after the disk goes idle, at umount, and at
+    reboot or halt. sync writes it all at once: before a floppy is taken
+    out, or the power is switched off. The exit status is 1 when a write
+    failed (the message names the error).
+EXAMPLES
+    sync
+SEE ALSO
+    blkstat(1), sh(1) (mount, umount)

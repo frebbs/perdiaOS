@@ -1,0 +1,20 @@
+NAME
+    date - show or set the date and time
+SYNOPSIS
+    date
+    date +%s
+    date -s 'YYYY-MM-DD HH:MM:SS'
+DESCRIPTION
+    With no argument, prints the date and time in the form
+    "Mon Dec  7 10:15:00 UTC 2026", in the zone set in /etc/TZ (UTC when
+    there is no such file). "+%s" prints the seconds since 1 January 1970
+    instead. "-s" sets the clock to the date and time given (in the same
+    zone), then prints it; a date that does not exist, such as 2026-02-30,
+    is refused with exit status 1. Years from 1970 to 2099 are accepted.
+EXAMPLES
+    date
+    date -s '2026-12-31 23:59:00'
+FILES
+    /etc/TZ   the time zone
+SEE ALSO
+    clock(1), cmos(1)

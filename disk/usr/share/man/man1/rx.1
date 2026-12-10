@@ -1,0 +1,17 @@
+NAME
+    rx - receive files over the serial link
+SYNOPSIS
+    rx FILE
+    rx DIRECTORY
+DESCRIPTION
+    Receives files sent over the first serial port (COM1) by YMODEM, the
+    other end being "perdia-link put" on a host computer. With a FILE name
+    it takes one file; with a DIRECTORY (such as /tmp) it takes every file
+    the sender has, each under its own name. Only /tmp can be written. For
+    each file it prints "rx: N bytes into PATH". While it runs COM1 is
+    taken from the console. A bad block is asked for again; after repeated
+    faults, or if the sender cancels, it says why and returns 1.
+EXAMPLES
+    rx /tmp
+SEE ALSO
+    tx(1)

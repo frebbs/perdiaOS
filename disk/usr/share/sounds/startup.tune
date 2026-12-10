@@ -1,0 +1,5 @@
+# startup.tune: perdiaOS's start-up chime: a rising call and its answer, two seconds long.
+# /bin/play reads it (docs/SOUND.md has the format); /etc/rc plays it at start when told to.
+tempo=132 voice=bell
+c5/8 e5/8 g5/8 c6/4 r/8
+g5/8 c6+e5+c5/2

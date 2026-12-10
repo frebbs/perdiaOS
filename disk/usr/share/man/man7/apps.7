@@ -1,0 +1,43 @@
+NAME
+    apps - the applications disk, and what is on it
+
+DESCRIPTION
+    perdiaOS is one floppy disk: the system, the shell, the everyday
+    programs, the desktop, the launcher, Files, Settings, the network's
+    programs and these pages all boot from the disk in drive A:. The games,
+    the demos and the other extras are on a second disk, the applications
+    disk, in drive B:. It is a 1.44 MB disk of the perdia file system
+    (pfs).
+
+    When the system starts, /etc/rc puts the disk in drive B: on /apps,
+    and says nothing when there is none. The system works the same
+    without it; the programs on it are then not there. A disk put in
+    later is mounted by hand:
+        mount /dev/fd1 /apps pfs
+    On a hard disk made by install(1), /apps is a copy of the disk, and
+    drive B: is then left alone.
+
+    What /apps holds, and how the rest of the system finds it:
+        /apps/bin           programs: the shell, the launcher and the
+                            desktop's "exec" look here after /bin, so
+                            "snake" runs /apps/bin/snake
+        /apps/share/apps    manifests: the launcher lists them with the
+                            system's (app(5))
+        /apps/share/man     manual pages: man looks here after
+                            /usr/share/man
+        /apps/share/sounds  sounds to play (play(1))
+
+    On the disk as shipped: snake, life, mandel, demo (the tour), fetch,
+    calc, fcalc and clock, with their pages, and two sounds.
+
+EXAMPLES
+    snake               run a program of the disk by its name
+    man life            read its page
+    ls /apps/bin        what programs the disk holds
+    umount /apps        take the disk out of use before removing it
+
+FILES
+    /apps, /apps/bin, /apps/share/apps, /apps/share/man
+
+SEE ALSO
+    sh(1), launch(1), man(1), install(1), app(5), rc(5)

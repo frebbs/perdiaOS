@@ -1,0 +1,9 @@
+-xc
+-std=gnu89
+-m32
+-ffreestanding
+-nostdinc
+-Iuser/include
+-Ibuild/include
+-D__far=
+-Wno-unknown-pragmas

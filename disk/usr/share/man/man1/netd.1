@@ -1,0 +1,19 @@
+NAME
+    netd - the network stack
+SYNOPSIS
+    netd [-f] [-c FILE]
+DESCRIPTION
+    Starts the network: it speaks the card's Ethernet, IP, ICMP, UDP,
+    DHCP and TCP for the other programs (ping, host, wget, nc). Run it
+    once; with no option it runs in the background and the command comes
+    back when the interface has its address ("netd: up 10.0.2.15"), or
+    after a wait if none comes (it keeps trying). It fails without a
+    network card or when it already runs. A Ctrl+C or a closed window does
+    not stop it; kill it to take the network down.
+OPTIONS
+    -f       stay in the foreground (for "netd -f &")
+    -c FILE  read FILE in place of /etc/net.conf
+FILES
+    /etc/net.conf   DHCP, or a fixed address, netmask, gateway, dns
+SEE ALSO
+    ifconfig(1), ping(1), host(1), wget(1), nc(1)

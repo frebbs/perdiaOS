@@ -1,0 +1,20 @@
+NAME
+    play - play tunes and sound files
+SYNOPSIS
+    play [-s | -n] FILE...
+DESCRIPTION
+    Plays each file in turn: a tune (a text file of notes; some are in
+    /usr/share/sounds), on the FM chip if the machine has one, otherwise on
+    the PC speaker; or a .wav file of sampled sound, through the sound card
+    (8-bit mono up to 22050 Hz on any Sound Blaster, 16-bit stereo up to
+    44100 Hz on a Sound Blaster 16). Without a card a .wav cannot be
+    played. It returns when the last sound is over; Ctrl+C stops it.
+OPTIONS
+    -s   play tunes on the speaker in any case
+    -n   play nothing; read each tune and report its first mistake
+EXAMPLES
+    play /usr/share/sounds/perdia.tune
+FILES
+    /usr/share/sounds
+SEE ALSO
+    beep(1), mixer(1)

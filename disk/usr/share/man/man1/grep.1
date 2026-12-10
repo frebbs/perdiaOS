@@ -1,0 +1,15 @@
+NAME
+    grep - print the lines that contain a given text
+SYNOPSIS
+    grep TEXT [FILE]
+DESCRIPTION
+    Prints every line of FILE that has TEXT in it, as written and in order.
+    TEXT is matched as plain characters, not a pattern, and capital letters
+    count. With no FILE it reads its input, so it can end a pipe. The exit
+    status is 0 if a line was printed, 1 if none was, 2 if the arguments are
+    wrong or the file cannot be read.
+EXAMPLES
+    grep sh /etc/rc
+    ls /bin | grep mand
+SEE ALSO
+    head(1), tail(1), wc(1)

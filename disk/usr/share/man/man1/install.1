@@ -1,0 +1,31 @@
+NAME
+    install - put perdiaOS on the hard disk, to start from it
+SYNOPSIS
+    install [-y]
+DESCRIPTION
+    Copies perdiaOS from the floppy onto the hard disk, so that the
+    machine starts from the disk with no floppy. It shows the disk it
+    found and its size, says that everything on the disk will be erased,
+    and asks; -y does not ask. Then it:
+      - writes one partition over the whole disk, as "fdisk -i" does;
+      - makes an empty file system on it (/dev/hda1), as mkfs does;
+      - writes the loader that starts the machine from the partition;
+      - copies every file and directory of the floppy, with their times,
+        and the kernel to /boot/kernel;
+      - copies the applications disk too, when one is in drive B:, to
+        /apps: the installed system then has the games and extras
+        without a floppy.
+    It takes a few minutes. Remove the floppy and restart (reboot): the
+    machine starts from the hard disk, and / is the disk, read-write.
+
+    Nothing is written when a partition of the disk is mounted (install
+    cannot run from the hard disk it would erase), or when a file it
+    needs is missing. If it stops part way, run it again.
+EXIT STATUS
+    0 installed; 1 not, and the reason is said.
+EXAMPLES
+    install             from the floppy; put the applications disk in B:
+FILES
+    /kernel.bin, /boot/mbr.bin, /boot/pfsboot.bin   what it writes
+SEE ALSO
+    fdisk(1), mkfs(1), fsck(1), apps(7), intro(7)

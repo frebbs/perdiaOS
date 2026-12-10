@@ -1,0 +1,20 @@
+NAME
+    stat - show what is known of a file
+SYNOPSIS
+    stat [-L] FILE...
+DESCRIPTION
+    Prints, for each file: its name, size and blocks, its kind (regular
+    file, directory, device, link), the device and inode, the number of
+    names it has, its permissions and owner, and the times it was last
+    used, changed and its status changed, in the zone of /etc/TZ. A
+    symbolic link is shown as itself, with its target; -L follows it. A
+    device also shows the device numbers. A file that cannot be found is
+    reported ("stat: /nope: No such file or directory") and the exit status
+    is 1.
+EXAMPLES
+    stat /etc/motd
+    stat -L /bin
+FILES
+    /etc/TZ
+SEE ALSO
+    files(1), date(1)

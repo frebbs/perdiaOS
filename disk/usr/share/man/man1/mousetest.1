@@ -1,0 +1,17 @@
+NAME
+    mousetest - show the mouse's movements as text
+SYNOPSIS
+    mousetest [-b | -k | -q]
+DESCRIPTION
+    Prints "mousetest: ready", then a line for each packet the mouse sends:
+    "mouse: b=1 dx=12 dy=-3 dz=0": the buttons held (1 left, 2 right, 4
+    middle), the movement right and up, and the wheel. Move the mouse and
+    press its buttons to see it work. Ctrl+C ends it. Without a mouse it
+    says "No such device" and returns 1.
+OPTIONS
+    -b   wait inside the read instead of polling
+    -k   read only when Enter is typed, then everything waiting; q ends
+    -q   print only the totals when the buttons change
+    (-b, -k and -q are for the machine's own tests.)
+SEE ALSO
+    wm(1)

@@ -1,0 +1,15 @@
+NAME
+    rm - remove files
+SYNOPSIS
+    rm FILE...
+DESCRIPTION
+    Removes each file named. Files in /tmp and on a pfs volume mounted
+    read-write (mount(1) in sh(1)) can be removed; the boot floppy is
+    read-only, and a directory is removed with rmdir(1), not rm. A file
+    still open in a program goes when the program closes it. A name that
+    cannot be removed is reported, and the exit status is then 1.
+EXAMPLES
+    rm /tmp/notes.txt
+    rm /mnt/old.txt
+SEE ALSO
+    rmdir(1), mv(1), files(1)

@@ -1,0 +1,34 @@
+NAME
+    mines - Minesweeper: find the mines without opening one
+SYNOPSIS
+    mines [-v] [-s SEED] [small|medium|large|COLSxROWS,MINES]
+DESCRIPTION
+    Opens a window with a board of closed cells, some hiding mines. Open
+    a cell: a number tells how many of its eight neighbours hide a mine.
+    Open every cell without a mine to win; opening a mine loses. The
+    first cell opened is never a mine, and nor are its neighbours.
+    At the top: the mines left (mines less flags), the face, and the
+    seconds. Click the face for a new game. The buttons at the foot choose
+    the board: Small 9x9 with 10 mines, Medium 16x16 with 40, Large 30x16
+    with 99. The cells grow and shrink with the window.
+    An argument chooses the board too: small, medium, large, or a board
+    of your own up to 30x16, with its mines: mines 12x10,20
+    -s SEED lays the mines from that number: the same board every time.
+    -v writes each move on standard output.
+MOUSE
+    left button     open a cell; on a number with as many flags round
+                    it, open its other neighbours
+    right button    put a flag on a closed cell, or take it off
+    middle button   open the neighbours of a number, as above
+KEYS
+    arrows          move the cursor (the cyan ring)
+    Space, Enter    open the cell under the cursor (as the left button)
+    f               flag it
+    n, F2           a new game
+    1, 2, 3         Small, Medium, Large
+    q, Esc          leave (so does Alt+Q)
+EXAMPLES
+    mines
+    mines large
+SEE ALSO
+    snake(1), apps(7)

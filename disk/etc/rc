@@ -1,0 +1,9 @@
+# /etc/rc: commands the first shell runs when perdiaOS starts, one a line, as if typed.
+# Lines that start with "#" are comments. docs/SOUND.md, "The start-up chime".
+
+# The applications disk: a pfs disk in drive B: is /apps (apps(7)); with no disk there, nothing is said. A hard disk
+# that install(1) gave the applications has /apps/bin already: the floppy is then not mounted over it.
+ifmissing /apps/bin mount -q /dev/fd1 /apps pfs
+
+# The start-up chime: take the "#" off the next line to hear it at every start.
+#play /usr/share/sounds/startup.tune

@@ -1,0 +1,14 @@
+NAME
+    wc - count the lines, words and bytes of a file
+SYNOPSIS
+    wc [FILE]
+DESCRIPTION
+    Prints three numbers separated by spaces: the lines (newlines), the
+    words (runs of characters that are not spaces, tabs or line ends) and
+    the bytes. With no FILE it counts its input, to its end. The exit
+    status is 1 when the file cannot be read.
+EXAMPLES
+    wc /etc/motd
+    ls /bin | wc
+SEE ALSO
+    head(1), tail(1), grep(1)

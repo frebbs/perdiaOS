@@ -1,0 +1,14 @@
+# .clangd: settings for clangd, the C language server some editors run, so that it reads perdiaOS's C programs
+# (docs/C.md) without false errors. The programs are compiled by Open Watcom v2 for the 286, not by clang: clangd
+# only reads them, with the flags in compile_flags.txt (beside this file, its paths taken from here):
+#   -xc -std=gnu89      C, as wcc takes it
+#   -m32                a long of 32 bits and a short of 16, as Watcom's, so the structures (struct stat) have the
+#                       sizes the kernel fills; an int is 32 bits here and 16 under Watcom
+#   -ffreestanding -nostdinc -Iuser/include   only perdiaOS's headers (user/include), never the workstation's
+#   -Ibuild/include     the headers the build makes from the kernel's constants (tools/inc2h.py): build first
+#   -D__far=            Watcom's far pointers, which clang does not know
+#   -Wno-unknown-pragmas   Watcom's "#pragma aux", which writes system calls and library calls in place
+# What clang cannot check here (registers named in a pragma, 16-bit ints) is checked by wcc at -w4 -we.
+Diagnostics:
+  Suppress: [pragma-pack, unknown-pragmas]
+  UnusedIncludes: None

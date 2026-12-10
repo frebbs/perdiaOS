@@ -1,0 +1,22 @@
+NAME
+    snake - the game of the snake
+SYNOPSIS
+    snake [-d [SECONDS]]
+DESCRIPTION
+    A snake crawls over a field, one cell a step. Eat the food (the rose
+    cell) to grow and score; the game ends when it runs into the wall or
+    itself. The score and the best score are shown at the top. The steps
+    get quicker as the score rises. After ten seconds without a key on the
+    start screen it plays by itself ("Demo"); a key ends that.
+    -d starts in that demo mode, ignoring keys but q and Esc; with SECONDS
+    (up to 600) it ends after that long, with 0 never.
+OPTIONS
+    arrows, w a s d  turn the snake (and start the game)
+    space, Enter     start, or play again after a game over
+    p                pause and go on
+    q, Esc           leave (so does Alt+Q)
+EXAMPLES
+    snake
+    snake -d 25
+SEE ALSO
+    life(1), demo(1)

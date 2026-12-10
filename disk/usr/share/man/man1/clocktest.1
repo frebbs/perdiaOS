@@ -1,0 +1,25 @@
+NAME
+    clocktest - check the fine clock
+
+SYNOPSIS
+    clocktest
+
+DESCRIPTION
+    Checks the clock that programs such as time read, which counts
+    microseconds. It prints a line for each check and ends with
+    "clocktest: ok", or with a line that says "FAIL" and exit status 1.
+        another clock   the clock of the date is not offered through this
+                        call, and the call says so
+        monotonic       3000 readings in a row never go back, and tell
+                        apart more moments than the timer's ticks
+        rate            over one second the clock and the ticks agree to
+                        within one tick (10 ms); the difference is shown
+        cost            how long one reading takes, in microseconds
+    The check takes about two seconds. It is meant for the person testing
+    the machine.
+
+EXAMPLES
+    clocktest
+
+SEE ALSO
+    time(1), fptest(1), memtest(1)

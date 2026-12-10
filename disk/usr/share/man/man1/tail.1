@@ -1,0 +1,13 @@
+NAME
+    tail - show the last bytes of a file
+SYNOPSIS
+    tail -c BYTES FILE
+DESCRIPTION
+    Prints the last BYTES bytes of FILE (1 to 1024). It reads the file from
+    its start, so it also shows that a long file can be read to its end.
+    The exit status is 1 when the file cannot be read or the arguments are
+    wrong. There is no option to count lines.
+EXAMPLES
+    tail -c 25 /etc/motd
+SEE ALSO
+    head(1), wc(1)

@@ -1,0 +1,18 @@
+NAME
+    cp - copy files
+SYNOPSIS
+    cp FROM TO
+    cp FROM... DIRECTORY
+DESCRIPTION
+    Copies the file FROM to TO, which is made, or emptied first. With a
+    directory as the last name, each FROM is copied into it under its own
+    last name. A copy can be written in /tmp or on a pfs volume mounted
+    read-write; the boot floppy is read-only. Directories are not copied
+    (there is no -r). A file that cannot be copied is reported, and the
+    exit status is then 1.
+EXAMPLES
+    cp /etc/motd /tmp/motd
+    cp /bin/wm /mnt/backup.bin
+    cp /mnt/a.txt /mnt/b.txt /mnt/docs
+SEE ALSO
+    mv(1), rm(1), sync(1)

@@ -1,0 +1,44 @@
+NAME
+    sh - the command shell and its built-in commands
+
+SYNOPSIS
+    sh
+    COMMAND [ARGUMENT ...] [| COMMAND ...] [< FILE] [> FILE] [&]
+
+DESCRIPTION
+    The shell shows a prompt ("$ ", or "/etc$ " in a directory other than
+    the root), reads a line and runs it. Every terminal window has a shell.
+    A command that is not built in is the program /bin/NAME, else
+    /apps/bin/NAME (the applications disk: apps(7)), or the path you give,
+    when the name has a "/". Names may be typed in either case. The line
+    is edited with the arrows, Home, End, Backspace and Delete; Up and Down
+    bring back the last eight lines. Ctrl+D ends a window's shell.
+
+BUILT-IN COMMANDS
+    help [NAME]       list the commands or explain one (programs: man NAME)
+    ls [-l] [DIR]     list a directory      cat FILE ...  show files
+    cd [DIR]          change directory (none: /)      pwd  show it
+    echo, clear, uname [-a|-r|-m], free, uptime, sleep SECONDS, reboot
+    wm [FILE]         start the desktop, with no login (settings: FILE)
+    exit [STATUS]     end this shell and close its window
+    mount [-q] DEVICE DIR pfs   mount a pfs volume (-q: quiet); umount DIR
+    rc [FILE]         run the lines of FILE (none: /etc/rc)
+    ifexists FILE CMD, ifmissing FILE CMD   run CMD if FILE is, is not there
+    jobs              list the jobs: "[1]+ Stopped spin", "[2] Running cat"
+    fg [N]   bg [N]   continue job N (none: the last) in the foreground, or
+                      in the background. Ctrl+Z stops the foreground job
+
+SYNTAX
+    a | b | c      each output is the next one's input
+    < F  > F  >> F  input from F; output to F; output added to F
+    2> F  2>&1     error messages to F; to where the output goes
+    'text' "text"  keep spaces and | < > & as text; $? is still replaced
+                   in "double" quotes, not in 'single' ones
+    cmd << WORD    the lines you type up to WORD alone become the input
+    cmd &          run in the background ("[1] 5": job and process); a
+                   background job that reads the terminal is stopped
+    $?             last status: 0 ok, 127 not found, 130 Ctrl+C, 148 Ctrl+Z
+FILES
+    /etc/rc  commands run once when the system starts
+SEE ALSO
+    man(1), keys(7), rc(5), intro(7), apps(7)

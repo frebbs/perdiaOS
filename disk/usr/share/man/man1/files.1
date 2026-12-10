@@ -1,0 +1,24 @@
+NAME
+    files - a file manager
+SYNOPSIS
+    files [DIRECTORY]
+DESCRIPTION
+    Opens a window listing a directory: the path at the top, directories
+    first, then files with their size in bytes and the day last written.
+    Enter on a directory goes into it. Enter on a program starts it;
+    Enter on a text file shows it, a page at a time; anything else is
+    reported ("not a text file", "a shared library", "a device").
+    Only /tmp can be written to.
+OPTIONS
+    Up, Down, PgUp, PgDn, Home, End  move the selection
+    Enter       open the directory, run the program, show the text
+    Backspace   go up one directory (in a text: back to the list)
+    letters     select the first name that starts with them
+    Tab         reach the path field; type a path and Enter to go there
+    F2          show or hide the Arguments field for a program
+    F5          copy the selected file into /tmp
+    Delete      remove the selected file (in /tmp)
+    F6          rename it to the name in the Arguments field
+    Esc         leave
+SEE ALSO
+    stat(1), rm(1), mv(1)

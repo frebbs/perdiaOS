@@ -1,0 +1,33 @@
+NAME
+    theme - the sixteen colours of the desktop
+
+DESCRIPTION
+    A theme is a file in /etc/themes that gives the desktop's sixteen
+    colours. perdiaOS has three:
+        night.conf    perdia night, dark with bright accents (the default)
+        classic.conf  the sixteen colours of the first IBM PC
+        paper.conf    a light theme
+    To use one, put its name in /etc/wm.conf
+        source = /etc/themes/paper.conf
+    or try it at once with "wm /etc/themes/paper.conf".
+
+    A theme file is a palette section, one line for each colour number:
+        palette {
+            color0 = rgb(05060a)
+            color14 = rgb(22d3ee)
+        }
+    Each number keeps its job in every theme: 0 the background, 7 text,
+    8 lines and borders, 15 bright text, 14 the accent (the focused window,
+    the selection), 12 and 13 second accents, 10 good, 11 warning, 9 error,
+    1 to 6 the plain colours. A theme changes the shades, not the jobs.
+    The screen shows sixteen colours at once, so each colour is the
+    nearest the VGA can make. The console always uses perdia night.
+
+EXAMPLES
+    wm /etc/themes/classic.conf
+
+FILES
+    /etc/themes/night.conf, classic.conf, paper.conf
+
+SEE ALSO
+    wm.conf(5), colours(5), desktop(7)

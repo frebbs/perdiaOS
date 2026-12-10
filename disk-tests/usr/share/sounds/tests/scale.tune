@@ -1,0 +1,3 @@
+# scale.tune: four notes a test can tell apart, and a rest (tests/sound_test.py).
+tempo=240 voice=organ
+c4/2 e4/2 r/4 g4/2 c5/2

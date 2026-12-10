@@ -1,0 +1,17 @@
+NAME
+    mv - rename a file
+SYNOPSIS
+    mv OLD NEW
+DESCRIPTION
+    Gives the file OLD the name NEW. Files of /tmp are renamed within /tmp;
+    files and directories of a pfs volume mounted read-write within that
+    volume. A new name on another file system is refused ("Invalid
+    cross-device link"): mv does not copy (use cp(1), then rm(1)). A file
+    already called NEW is replaced, and an empty directory by a directory.
+    NEW is the whole new name, not a directory to move into. The exit
+    status is 1 when the file cannot be renamed.
+EXAMPLES
+    mv /tmp/a.txt /tmp/b.txt
+    mv /mnt/draft.txt /mnt/docs/final.txt
+SEE ALSO
+    cp(1), rm(1), files(1)

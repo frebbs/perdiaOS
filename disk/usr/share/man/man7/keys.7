@@ -1,0 +1,41 @@
+NAME
+    keys - the keys of the shell, the desktop and the launcher
+
+DESCRIPTION
+    In the shell
+        Up Down             bring back the last lines (eight are kept)
+        Left Right Home End move in the line; Backspace and Delete rub out
+        Esc or Ctrl+U       clear the line
+        Ctrl+C              abandon the line, or end the program running
+        Ctrl+\              end the program running ("Quit")
+        Ctrl+Z              stop it; fg or bg in sh(1) let it go on
+        Ctrl+D              a program's end of input; ends a window's shell
+    In a page of the manual
+        Space  next screen     Enter  next line     q  stop
+    Screens
+        Ctrl+Alt+F1         the console       Ctrl+Alt+F7  the desktop
+
+    On the desktop (Alt is the mod key; change them in wm.conf(5))
+        Alt+Enter           a new terminal window
+        Alt+R               the launcher
+        Alt+Q               close the focused window
+        Alt+F               the focused window fills the screen, or not
+        Alt+arrows          focus the window on that side
+        Alt+Shift+arrows    swap the window with that neighbour
+        Alt+N               focus the next window, floating ones too
+        Alt+1 ... Alt+9     show workspace 1 to 9
+        Alt+Shift+1 ... 9   move the window to that workspace
+        Alt+V               make the window float, or tile it again
+        Alt+C               centre a floating window
+        Alt+Ctrl+arrows     move a floating window, 16 pixels a key
+        Alt+Ctrl+Shift+arrows  make it larger or smaller
+        Alt+E               list the mistakes in /etc/wm.conf
+        Alt+Shift+E         log off: the login screen comes back
+    Every other key goes to the focused window.
+
+    In the launcher
+        letters   narrow the list    Backspace, Ctrl+U  take letters back
+        Up, Down  choose             Enter  run it     Esc  close
+
+SEE ALSO
+    desktop(7), wm.conf(5), login(1), sh(1)

@@ -1,0 +1,44 @@
+NAME
+    wm.conf - the desktop's settings and key bindings
+
+DESCRIPTION
+    /etc/wm.conf is read when the window manager starts. "wm FILE" shows
+    another file at once. A missing file leaves the defaults; a file starts
+    from the defaults, and its first bind replaces all the default keys.
+    A mistake is skipped, shown on the console, and counted by the bar
+    (Alt+E opens the list). The syntax is Hyprland's:
+        # comment            name = value          $mod = ALT
+        section { name = value }      same as: section:name = value
+        bind = MODS, KEY, dispatcher, argument
+    Colours are rgb(rrggbb). Numbers out of range are held to the range.
+
+SETTINGS AND THEIR DEFAULTS
+    general:gaps_in 4, gaps_out 8   space between windows, to the screen
+    general:border_size 2           border width (0-8)
+    general:col.active_border       the focused window's border and accent
+    decoration:rounding 3           corner radius (0-4)
+    decoration:drop_shadow, titlebar   true; floating windows only
+    animations:enabled true         window and workspace animations
+    input:follow_mouse 0            1: the window under the pointer is focused
+    wallpaper:kind gradient         solid, gradient or pattern
+    bar:modules cpu, memory, date, clock   also network, volume
+    bar:date_format %d %b           bar:clock_format %H:%M
+    source = FILE                   read FILE here (a theme: see theme(5))
+
+KEYS
+    bind = ALT SHIFT, 3, movetoworkspace, 3     bindm: mouse buttons
+    Modifiers: ALT SHIFT CTRL (SUPER means ALT). Dispatchers: exec,
+    killactive, movefocus, swapwindow, workspace, movetoworkspace, fullscreen,
+    togglefloating, centerwindow, moveactive, resizeactive, cyclenext,
+    exit (log off; ALT SHIFT, E), menu (the desktop's menu; ALT, SPACE).
+    exec, terminal opens a shell; "exec, [float; size 300 200] calc" opens
+    a program with a rule. windowrule = float, class:calc does it always.
+EXAMPLES
+    general:gaps_out = 0
+    bind = ALT, T, exec, terminal
+
+FILES
+    /etc/wm.conf   /etc/themes/   the themes
+
+SEE ALSO
+    wmconf(1) checks a file; keys(7), theme(5), desktop(7)

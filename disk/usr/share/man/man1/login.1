@@ -1,0 +1,26 @@
+NAME
+    login - the login screen
+SYNOPSIS
+    login [FILE]   (started by the system: Alt+F7)
+DESCRIPTION
+    The first time screen 7 is shown (Alt+F7, "chvt 7"), the login screen
+    comes up: the user of /etc/passwd, a password field (stars, at most
+    24 characters) and the session: tiling (the default is the one in
+    /etc/passwd) or desktop (overlapping windows and a taskbar).
+    A user with no password logs in with Enter.
+    Keys:
+      Tab, Shift+Tab   move the focus: password, session, Log in, Console
+      Up, Down         choose the session (Left, Right and Space too,
+                       when the focus is on it)
+      Enter            log in; on Console, show the console
+      Escape           clear the password       Backspace  rub out
+    With the mouse, click the field, a session, Log in or Console.
+    A wrong password shows "Wrong password. Try again." under the
+    session and empties the field.
+    Alt+Shift+E in the session logs off: the login screen comes back.
+    The console's "wm" starts the session with no login.
+    FILE is the window manager's configuration, as "wm FILE" gives it.
+FILES
+    /etc/passwd
+SEE ALSO
+    passwd(1), passwd(5), wm(1), keys(7)

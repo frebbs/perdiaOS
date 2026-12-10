@@ -1,0 +1,38 @@
+NAME
+    app - an application's entry in the launcher
+
+DESCRIPTION
+    An application is installed by copying its program to /bin and a
+    small file, its manifest, to /usr/share/apps/NAME.app (on the
+    applications disk, /apps/bin and /apps/share/apps: apps(7)). The
+    launcher (Alt+R) lists the manifests. The file has "name = value"
+    lines, in the syntax of wm.conf(5); "#" starts a comment.
+
+    name = TEXT      the name shown in the launcher (required, 23 letters)
+    exec = COMMAND   the program, in /bin (then /apps/bin) unless it has
+                     a "/", and its arguments (required)
+    comment = TEXT   one line about it (47 letters)
+    category = WORD  groups the list: System, Utility, Game ...
+    terminal = BOOL  true for a program that uses the terminal; false for
+                     one that opens its own window
+    icon = NAME      its picture: /usr/share/icons/NAME.icn (icons(5))
+    workspace = N    the workspace (1-9) its window opens on
+    float = BOOL     the window floats over the others
+    size = WxH       a floating window's size, as 256x320
+
+    A manifest with a mistake is skipped, and the launcher says why at the
+    bottom of its list. The launcher holds 32 applications.
+
+EXAMPLES
+    name = Date
+    exec = date
+    icon = clock
+    comment = The date and the time
+    category = Utility
+    terminal = true
+
+FILES
+    /usr/share/apps/*.app, /apps/share/apps/*.app
+
+SEE ALSO
+    desktop(7), wm.conf(5), apps(7), icons(5)

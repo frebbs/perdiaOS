@@ -1,0 +1,15 @@
+NAME
+    blockdev - the size of a disk or a partition
+SYNOPSIS
+    blockdev --getsz DEVICE
+    blockdev --getsize64 DEVICE
+DESCRIPTION
+    Prints how big a hard disk (/dev/hda) or one of its partitions
+    (/dev/hda1 to /dev/hda4) is: --getsz in sectors of 512 bytes,
+    --getsize64 in bytes. The floppies do not tell their size yet.
+    The exit status is 1 when the device has no size or cannot be opened.
+EXAMPLES
+    blockdev --getsz /dev/hda
+    blockdev --getsize64 /dev/hda1
+SEE ALSO
+    dd(1)

@@ -1,0 +1,24 @@
+NAME
+    passwd - set or remove the password
+SYNOPSIS
+    passwd
+DESCRIPTION
+    Changes the password of the user in /etc/passwd. It asks for
+    "Current password:" when there is one, then "New password:" and
+    "Retype new password:". What is typed is not shown. An empty new
+    password removes it: the login screen then logs in with Enter alone.
+    A password has at most 24 characters. The file keeps a hash of it,
+    not the password; this keeps it from being read at a glance, and is
+    not real security.
+    The root must be writable: after install(1), on the hard disk. On
+    the floppy it stops with "passwd: /etc/passwd: Read-only file system".
+MESSAGES
+    passwd: password changed for NAME
+    passwd: no password now for NAME
+    passwd: that is not the password
+    passwd: the two passwords differ; nothing changed
+    passwd: a password has at most 24 characters
+FILES
+    /etc/passwd
+SEE ALSO
+    login(1), passwd(5), install(1)

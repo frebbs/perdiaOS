@@ -1,0 +1,29 @@
+NAME
+    fdisk - show the hard disk's partitions, or give it all to perdiaOS
+SYNOPSIS
+    fdisk [DEVICE]
+    fdisk -i [-y] [DEVICE]
+DESCRIPTION
+    Shows the disk's geometry (cylinders x heads x sectors), its size and
+    its partition table: each partition's number, a "*" for the active one
+    (the one the machine starts from), its type, its first sector and its
+    length. DEVICE is /dev/hda unless given.
+
+    With -i, writes a new table with one partition over the whole disk:
+    active, of perdiaOS's type 7Fh, from the second track (sector 17 on
+    the PS/2's disk) to the last sector. The boot code before the table is
+    kept. Every partition the disk had, and every file on them, is lost,
+    so fdisk asks first; -y does not ask. When its input is not a
+    terminal (a script, a pipe) it does not ask and writes nothing, unless
+    -y is given. A disk with a partition mounted is not written.
+
+    The next step is mkfs(1); install(1) does all of it for you.
+EXIT STATUS
+    0 done; 1 not done, and the reason is said.
+EXAMPLES
+    fdisk               show /dev/hda
+    fdisk -i /dev/hda   one partition over the whole disk (asks y/N)
+FILES
+    /dev/hda, /dev/hda1 ... /dev/hda4
+SEE ALSO
+    mkfs(1), fsck(1), install(1), blockdev(1), mount in sh(1)

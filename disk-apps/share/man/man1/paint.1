@@ -1,0 +1,43 @@
+NAME
+    paint - draw 16-colour pictures, and edit the system's icons
+SYNOPSIS
+    paint [-v] [-t] [-n WxH] [-z 1|2|4|8] [FILE]
+DESCRIPTION
+    Opens a window with a canvas, nine tools, the 16 colours of the theme
+    and a status line. FILE is opened if it is there; if not it names the
+    new picture. Files are PIC1, the format of the icons in
+    /usr/share/icons (icons(5)), so Paint edits them too.
+    A picture is 8 to 248 pixels a side, a multiple of 8, at most 40000
+    pixels in all. One with a mask has transparent pixels: a dotted
+    square, and one more swatch at the end of the palette.
+    The left button draws in the foreground colour, the right button in
+    the background colour; in the palette they choose these two. A line,
+    rectangle or ellipse shows as an outline until the button is let go.
+    The last 16 strokes can be undone, if together they changed at most
+    4096 pixels; one stroke that changes more cannot be undone at all.
+    -n sets the size of a new picture (default 64x64), -t makes it have a
+    mask, -z the zoom (default 4), -v writes each stroke to standard output.
+TOOLS
+    The tool box, three by three: pencil, line, eraser / rectangle, filled
+    rectangle, fill / ellipse, filled ellipse, picker. The eraser makes
+    pixels transparent (or the background colour, in a picture with no
+    mask). Fill paints the pixels joined to the one pressed. The picker
+    takes the pixel's colour.
+MOUSE
+    left, right   draw; choose a tool or a colour; New, Open, Save, Undo,
+                  - and + (zoom) are buttons
+    middle        drag the picture, when it is larger than the canvas
+KEYS
+    arrows        move a pixel cursor (Shift: 8 pixels); Space and Enter
+                  press and release the left and right buttons there
+    p l r R e E f k d   pencil, line, rectangle, filled, ellipse, filled,
+                  fill, picker, eraser     x   swap the two colours
+    [ ] { }       foreground and background colour, back and forward
+    + -  u  n o s S   zoom; undo (also Ctrl+Z); new; open; save; save as
+    Esc           takes back a shape being drawn; q or Esc leave (twice,
+                  when there are unsaved changes)
+EXAMPLES
+    paint -n 32x32 -t sun.icn
+    paint /usr/share/icons/folder.icn
+SEE ALSO
+    icons(5), mines(1)

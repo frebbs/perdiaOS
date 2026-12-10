@@ -1,0 +1,18 @@
+NAME
+    host - find the address of a name
+SYNOPSIS
+    host NAME [SERVER [PORT]]
+DESCRIPTION
+    Asks a name server for the address of NAME and prints it:
+    "example.org has address 93.184.216.34". With no SERVER, the name
+    server of the network (from DHCP or /etc/net.conf) is asked; SERVER is
+    an address, PORT defaults to 53. It tries up to three times. A name
+    that does not exist gives "host: NAME: not found" and status 1; no
+    answer gives "Connection timed out". The network must be up (netd).
+EXAMPLES
+    host example.org
+    host example.org 10.0.2.3
+FILES
+    /etc/net.conf
+SEE ALSO
+    netd(1), ifconfig(1), ping(1)

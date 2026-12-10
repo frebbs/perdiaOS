@@ -1,0 +1,32 @@
+NAME
+    icons - the pictures of the desktop (PIC1 files)
+
+DESCRIPTION
+    The desktop draws small pictures for programs, folders and buttons.
+    They are files in /usr/share/icons, NAME.icn at 32 x 32 pixels and
+    NAME16.icn at 16 x 16 for the taskbar and the menu. A program's
+    manifest names its picture with "icon = NAME" (app(5)).
+
+    The pictures: perdia, terminal, folder, files, document, computer,
+    settings, chart, clock, chip, list, sliders, wave, app, logoff and
+    shutdown.
+
+    A picture has up to 16 colours, the numbers of the theme's palette
+    (theme(5)), so a theme gives every icon its own shades. The parts
+    that are not drawn are see-through.
+
+    The file (called PIC1): the letters PIC1; the width and the height,
+    a byte each, multiples of 8; the pixels, a row at a time, two to a
+    byte, the left one in the high half; then the see-through mask, a
+    row at a time, 8 pixels to a byte, the left one in the top bit, 1
+    for drawn and 0 for see-through.
+
+    To draw an icon of your own, write it as text: one character a pixel,
+    "." for see-through, 0-9 and a-f for the colour. The tool
+    tools/mkicon.py turns the text into the file.
+
+FILES
+    /usr/share/icons/*.icn
+
+SEE ALSO
+    app(5), theme(5), desktop(7)
